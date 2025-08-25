@@ -1,0 +1,36 @@
+# SCR Framework Python Dependencies
+# Core requirements for SCR framework tools and scripts
+
+# Core Python packages
+# Note: These are the minimum versions required for basic functionality
+# Update versions as needed for your specific environment
+
+# JSON Schema validation (for SCR document validation)
+jsonschema>=4.0.0
+
+# YAML processing (for SCR document front matter)
+PyYAML>=6.0
+
+# Markdown processing (for SCR document parsing)
+markdown>=3.4.0
+
+# Testing framework
+pytest>=7.0.0
+pytest-cov>=4.0.0
+
+# Development and linting tools
+black>=23.0.0
+flake8>=6.0.0
+mypy>=1.0.0
+
+# Documentation tools
+sphinx>=6.0.0
+sphinx-rtd-theme>=1.0.0
+
+# Optional: Advanced features
+# rich>=13.0.0  # Enhanced terminal output
+# click>=8.0.0  # CLI framework
+# typer>=0.9.0  # Modern CLI framework
+
+# Note: Install with: pip install -r requirements.txt
+# For development: pip install -r requirements.txt[dev]

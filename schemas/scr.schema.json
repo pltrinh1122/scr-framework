@@ -1,0 +1,66 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/your-repo/scr-framework/schemas/scr.schema.json",
+  "title": "SCR Framework Document Schema",
+  "description": "Schema for SCR framework document front matter",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "scr": {
+      "type": "object",
+      "description": "SCR framework namespace",
+      "properties": {
+        "scr_id": {
+          "type": "string",
+          "pattern": "^[0-9A-Z]{26}$",
+          "description": "Unique identifier for the SCR document"
+        },
+        "loop_id": {
+          "type": "string",
+          "pattern": "^[0-9A-Z]{26}$",
+          "description": "Identifier for the SCR loop this document belongs to"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["Alignment", "Prompt", "Response", "Output"],
+          "description": "Type of SCR document"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when document was created"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when document was last updated"
+        },
+        "source_refs": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Array of external source references"
+        },
+        
+        "output_paths": {
+          "type": "string",
+          "description": "Output directory path for deliverables"
+        }
+      },
+      "required": ["scr_id", "type", "created_at", "updated_at"]
+    },
+    "allOf": [
+      {
+        "if": { "properties": { "scr": { "properties": { "type": { "const": "Alignment" } } } } },
+        "then": { "properties": { "scr": { "required": ["scr_id", "type", "created_at", "updated_at"] } } }
+      },
+      {
+        "if": { "properties": { "scr": { "properties": { "type": { "enum": ["Prompt", "Response", "Output"] } } } } },
+        "then": { "properties": { "scr": { "required": ["scr_id", "loop_id", "type", "created_at", "updated_at"] } } }
+      }
+    ]
+    }
+  },
+  "required": ["scr"]
+}
+
+
